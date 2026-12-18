@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aspose.Cells.GridJs AI Chat Demo For Python via .NET</title>
+    <link rel="stylesheet" href="/static/jquery-ui.min.css" />
+
+    <script type="text/javascript" src="/static/jquery-2.1.1.js"></script>
+
+    <script type="text/javascript" src="/static/jquery-ui.min.js"></script>
+    <script>
+        $(function () {
+            $("input[type='radio']").checkboxradio();
+            document.querySelector('#uploadForm input[type="file"]').addEventListener('change', function () {
+                // Submit immediately after choosing a workbook.
+                if (this.files.length > 0) {
+                    document.getElementById('demotype').value = $('#radio-1:checked').val() ? "1" : "";
+                    document.getElementById('uploadForm').submit();
+
+                }
+            });
+        });
+        function openfile(link) {
+            const path = document.getElementById('radio-1').checked ? '/Uidtml' : '/Xspreadtml';
+            link.href = path + '?filename=' + encodeURIComponent(link.dataset.filename);
+        }
+    </script>
+    <style>
+
+        body {
+            overflow-y: auto;
+            background-color: #f8f9fa;
+        }
+
+        .file-list {
+            max-height: 600px;
+            overflow-y: auto;
+            border: 1px solid #ced4da;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f6f7ef;
+
+        }
+
+        .file-item {
+            display: block;
+            color: #0000ee;
+            text-decoration: underline;
+            margin-bottom: 5px;
+        }
+
+            .file-item:hover {
+                text-decoration: underline;
+            }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container" style="text-align: center;">
+                <a class="navbar-brand" href="https://github.com/aspose-cells/Aspose.Cells.Grid-for-Python-via-.NET">Aspose.Cells.GridJs AI Chat Demo For Python via .NET</a>
+
+            </div>
+        </nav>
+    </header>
+    <div class="container mt-3">
+
+        <main role="main" class="pb-3">
+<fieldset>
+    <legend>Select a demo: </legend>
+    <label for="radio-1">permanent url load demo</label>
+    <input type="radio" name="radio-1" id="radio-1" checked>
+    <label for="radio-2">highlight and custom context menu demo</label>
+    <input type="radio" name="radio-1" id="radio-2">
+
+</fieldset>
+    <div class="mt-3">
+        <h4>Upload a local file to start show workbook</h4>
+        <form id="uploadForm" method="post" action="/upload" enctype="multipart/form-data">
+
+            <input type="file" name="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />
+            <input type="hidden" name="demotype" id="demotype" value="" />
+        </form>
+
+    </div>
+<div id="cookieConsent" class="alert alert-info alert-dismissible fade show  mb-3" role="alert">
+        <h4> The specific file path  :  {{ directory }} </h4>
+        <h4>Navigate one of the below file to start show workbook <br /></h4>
+</div>
+    <div style=" border: 1px solid; overflow-y: scroll; SCROLLBAR-BASE-COLOR: #8ccc8c;" class="file-list">
+
+            {% for file in files %}
+                <a href="{{ url_for('uidtml', filename=file) }}" data-filename="{{ file }}"
+                   target="_blank" rel="noopener" onclick="openfile(this)" class="file-item"><em>{{ file }}</em></a><br />
+            {% endfor %}
+</div>
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container" >
+            &copy; 2025 - <a href="https://products.aspose.com/cells">Aspose</a>  - <a href="https://about.aspose.app/legal/privacy-policy">Privacy</a>
+        </div>
+    </footer>
+
+</body>
+</html>

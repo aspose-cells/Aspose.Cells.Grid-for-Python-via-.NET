@@ -8,10 +8,11 @@
 Directory | Description
 --------- | -----------
 [Examples.GridJs](Examples.GridJs) | An example demonstrating how to build an online spreadsheet editor using Aspose.GridJs.
+[Examples.GridJs.AIChat](Examples.GridJs.AIChat) | A Flask example with GridJS AI Chat, workbook tool calls, and image questions.
 
 <p align="center">
-  <a title="Download ZIP" href="https://github.com/aspose-cells/Aspose.Cells.Grid-for-python.net/archive/master.zip">
-    <img src="https://raw.githubusercontent.com/AsposeExamples/java-examples-dashboard/master/images/downloadZip-Button-Large.png" alt="Download Aspose.Cells for Java Examples, Plugins and Showcases" />
+  <a title="Download ZIP" href="https://github.com/aspose-cells/Aspose.Cells.Grid-for-Python-via-.NET/archive/refs/heads/main.zip">
+    <img src="https://raw.githubusercontent.com/AsposeExamples/java-examples-dashboard/master/images/downloadZip-Button-Large.png" alt="Download Aspose.Cells for Python via .NET examples" />
   </a>
 </p>
 

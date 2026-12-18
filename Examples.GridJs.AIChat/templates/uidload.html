@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>x-spreadsheet-demo</title>
+
+    <style>
+        ::-webkit-scrollbar, ::-webkit-scrollbar-button {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+            border-radius: 10px;
+            background-color: #FFF;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+            background-color: #AAA;
+        }
+    </style>
+    <!--<link rel="stylesheet" href="./quantumui.min.22.5.5.2.css?v=20220312" />-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='./bootstrap.min.22.5.5.2.css') }}   " />
+    <script src="{{ url_for('static', filename='./jquery-2.1.1.js') }} "></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='./jquery-ui.min.css') }}" />
+    <script src="{{ url_for('static', filename='./jquery-ui.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='./jszip.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='./vconsole.min.js') }}"></script>
+    <link rel="stylesheet" href="https://unpkg.com/gridjs-spreadsheet@26.12.0/xspreadsheet.css">
+    <script src="https://unpkg.com/gridjs-spreadsheet@26.12.0/xspreadsheet.js"></script>
+
+    <script src="/static/highlights.js"></script>
+</head>
+
+<body>
+
+    <div id="gridjs-demo-uid"></div>
+
+    <script>
+
+        // Keep the standard table controls, but avoid partial writes on this SDK.
+        document.addEventListener('click', event => {
+            const button = event.target.closest('.x-spreadsheet-ai-chat-table-actions button');
+            if (!button) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const status = button.parentElement.querySelector('[role="status"]');
+            status.textContent = 'This server version cannot write reply tables. Copy the table into the worksheet manually.';
+        }, true);
+
+        let xs;
+        let uniqueid = {{ uid|tojson }};
+        const basiczorder = 5678;
+        let sheets = [];
+        let jsondata = null;
+        $(function () {
+            $.ajax({
+                url: '/GridJs2/DetailStreamJsonWithUid',
+                data: {filename: {{ filename|tojson }}, uid: uniqueid, fromUpload: {{ fromupload|tojson }}},
+                type: 'GET',
+
+                dataType: 'text',
+
+                timeout: 59000,
+
+                cache: false,
+
+                beforeSend: LoadFunction,
+
+                error: erryFunction,
+
+                success: succFunction,
+            });
+
+            function LoadFunction() {
+                $('#status').html('loading...');
+            }
+
+            function erryFunction() {
+                alert('error');
+            }
+
+            function succFunction(tt) {
+                $('#status').empty();
+
+                var exceldata = tt;
+                //.replace(/\n/g,"\\\\n");
+                jsondata = JSON.parse(exceldata);
+                if (jsondata.Error) {
+                    alert(jsondata.Error);
+                } else {
+                    loadNormalContext({{ highlight|tojson }});
+                }
+            }
+        });
+
+        const loadNormalContext = (highlight) => {
+            const option = {
+                semanticAutomation: { enabled: true },
+                aiChat: { enabled: true, endpoint: '/api/excel/chat' },
+                updateMode: 'server',
+                updateUrl: '/GridJs2/UpdateCell',
+                showToolbar: true,
+
+                //showFileName:false,
+                //showGrid: true,
+
+                mode: 'edit',
+                //support multiple language ,the locale is: en zh es pt de ru nl
+                local: 'en',
+				loadingGif:'/static/content/img/updating.gif',
+            };
+            const attachMenu = highlight ? configureHighlights(option, () => loadNormalContext(false)) : null;
+            if (xs) xs.destroy();
+            loadWithOption(jsondata, option);
+            if (attachMenu) attachMenu(xs);
+        };
+
+        function loadWithOption(jsondata, option) {
+            $('#gridjs-demo-uid').empty();
+            //record uniqueid
+            uniqueid = jsondata.uniqueid;
+            sheets = jsondata.data;
+            const filename = jsondata.filename;
+            const fileDownloadUrl = "/GridJs2/Download";
+            const oleDownloadUrl = "/GridJs2/Ole";
+            const imageurl = "/GridJs2/ImageUrl";
+            const imageuploadurl1 = "/GridJs2/AddImage";
+            const imageuploadurl2 = "/GridJs2/AddImageByURL";
+            const imagecopyurl = "/GridJs2/CopyImage";        // x.spreadsheet.locale('zh-cn');
+            const lazyLoadingUrl = "/GridJs2/LazyLoading";
+			const activeSheetName = jsondata.actname;
+			// Initialise GridJs (x_spreadsheet) and bind to the container,load data and set active sheet
+            xs = x_spreadsheet('#gridjs-demo-uid', option).loadData(sheets,activeSheetName).change((cdata) => {
+                console.log(cdata);
+                console.log(xs.validate());
+            }
+            ).updateServerError((xhr, textStatus, errorThrown) => {
+                const s = ("error---") + ("code：" + xhr.status) + ("state:" + xhr.readyState) + ("msg:" + xhr.statusText) + ("text：" + xhr.responseText) + ("request status：" + textStatus) + (errorThrown);
+                console.log(s);
+
+            }).updateCellError((msg) => {
+
+                console.error(msg);
+                // xs.sheet.data.restoreLastCell();
+                alert(msg);
+
+            });
+
+            if (!jsondata.showtabs) {
+                xs.bottombar.hide();
+            }
+
+            xs.on('cell-selected', (cell, ri, ci) => {
+                console.log('cell selected:', cell, ', ri:', ri, ', ci:', ci);
+                if (ci === -1) {
+                    console.log('ci === -1 means a row selected ', ri);
+                }
+                if (ri === -1) {
+                    console.log('ri === -1 means a column selected', ci);
+                }
+            }).on('cells-selected', (cell, range) => {
+                console.log('range   selected:', cell, ', rang:', range);
+
+            }).on('object-selected', (obj) => {
+                console.log('obj selected id:', obj.id, ', type: ', obj.type);
+            }).on('sheet-selected', (id, name) => {
+                console.log('sheet selected id:', id, ', name: ', name);
+            }).on('sheet-loaded', (id, name) => {
+                console.log('sheet is loaded id:', id, ', name: ', name);
+            }).on('cell-edited', (text, ri, ci) => {
+                console.log('edit text:', text, ', ri: ', ri, ', ci:', ci);
+            });
+            xs.on('cells-updated', (name, cells) => {
+                console.log('cells updated for sheet name:', name);
+                cells.forEach((acell, index, array) => {
+                    console.log('acell got updated:', acell);
+                })
+            }).on('cells-deleted', (range) => {
+                console.log('cells deleted :', range);
+
+            }).on('rows-deleted', (ri, n) => {
+                console.log('rows-deleted :', ri, ",size", n);
+
+            }).on('columns-deleted', (ci, n) => {
+                console.log('columns-deleted :', ci, ",size", n);
+
+            }).on('rows-inserted', (ri, n) => {
+                console.log('rows-inserted :', ri, ",size", n);
+
+            }).on('columns-inserted', (ci, n) => {
+                console.log('columns-inserted :', ci, ",size", n);
+
+            });
+
+            xs.setUniqueId(uniqueid);
+            xs.setFileName(filename);
+            // xs.setImageInfo(imageurl, imageuploadurl1, imageuploadurl2, imagecopyurl, basiczorder, 'content/img/loading.gif');
+            xs.setImageInfo(imageurl, imageuploadurl1, imageuploadurl2, imagecopyurl, basiczorder);
+            xs.setFileDownloadInfo(fileDownloadUrl);
+            xs.setOleDownloadInfo(oleDownloadUrl);
+            xs.setLazyLoadingUrl(lazyLoadingUrl);
+            xs.setOpenFileUrl("/list");
+
+            // ----------------------------------------------------------------
+            //  4. Set the active cell (fallback to A1 if needed)
+            // ----------------------------------------------------------------
+
+            if (xs.getActiveSheetName() == activeSheetName)  {
+				xs.setActiveCell(jsondata.actrow, jsondata.actcol);
+            } else {
+				// Fallback – set A1 as active cell
+				xs.setActiveCell(0, 0);
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
