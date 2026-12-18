@@ -1,0 +1,13 @@
+.git
+.gitignore
+.venv
+.vscode
+cache
+__pycache__
+*.py[cod]
+*.log
+verify_ssrm.py
+
+# Local Aspose license files, any name, never baked into an image.
+*.lic
+license

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aspose.Cells GridJS SSRM example for Python via .NET, served by Flask and opened with the gridjs-spreadsheet browser build.">
+  <title>SSRM example · Aspose.Cells GridJS for Python via .NET</title>
+  <link rel="icon" href="{{ url_for('static', filename='frameworks/aspose-logo.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='frameworks/site.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="{{ url_for('static', filename='frameworks/aspose-logo.svg') }}" alt="" width="34" height="34" aria-hidden="true">
+        <span>Aspose.Cells GridJS SSRM for Python</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Examples</a>
+        <a href="/spreadsheet">&lt;script&gt; + CDN demo</a>
+        <a href="https://docs.aspose.com/cells/python-net/aspose-cells-gridjs/">Documentation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Flask · Python via .NET</p>
+        <h1 id="page-title">One Flask backend.<br>Row blocks instead of one payload.</h1>
+        <p class="hero__copy">The committed <code>{{ workbook_name }}</code> opens through the server side row model: gzip compressed blocks of {{ block_row_size }} rows, server side search, and a drawing bundle mounted as its anchor scrolls into view. The UI is the <code>gridjs-spreadsheet</code> build from unpkg, so there is nothing to bundle.</p>
+      </div>
+      <aside class="run-note" aria-label="Run information">
+        <span class="run-note__label">One-command start</span>
+        <strong>SSRM {{ 'active' if ssrm_enabled else 'inactive' }}</strong>
+        <p>Create the Python environment and start Flask.</p>
+        <code>pip install -r requirements.txt &amp;&amp; python app.py</code>
+      </aside>
+    </section>
+
+    <section class="examples-section" aria-labelledby="examples-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Open the demo</p>
+          <h2 id="examples-title">SSRM example</h2>
+        </div>
+        <span class="environment-chip">PYTHON</span>
+      </div>
+
+      <div class="demo-grid">
+        <a class="demo-card" href="/spreadsheet">
+          <span class="demo-card__mark" aria-hidden="true">JS</span>
+          <span class="demo-card__content"><strong>&lt;script&gt; + CDN</strong><span>The <code>gridjs-spreadsheet</code> browser build loaded straight from unpkg, no build step.</span></span>
+          <span class="demo-card__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="legacy-demo" aria-labelledby="ssrm-title">
+      <div>
+        <p class="eyebrow">Server side row model</p>
+        <h2 id="ssrm-title">What the demo exercises</h2>
+        <p>
+          <code>BlockRowSize</code> is both the block size and the activation threshold, and
+          <code>SsrmOptions.MIN_BLOCK_ROW_SIZE</code> is {{ min_block_row_size }}. The
+          <code>BigSSRM</code> sheet carries {{ data_rows }} data rows, so it is served in row blocks;
+          the five row <code>SmallNormal</code> sheet stays on the regular whole-sheet path. Because the
+          Python package ships no <code>GridJsControllerBase</code>, every SSRM route is written by
+          hand in <code>app.py</code> on top of <code>GridJsService</code> and <code>SsrmEngine</code>.
+        </p>
+      </div>
+      <a class="secondary-link" href="/GridJs/SsrmGenerationStatus?uid=demo&sheetId=s0">Generation status <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Aspose.Cells</span>
+    <span>Flask backend with one page that loads the spreadsheet UI from a CDN.</span>
+  </footer>
+</body>
+</html>

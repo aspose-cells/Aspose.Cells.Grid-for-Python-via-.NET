@@ -1,0 +1,46 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GridJS SSRM &lt;script&gt; / CDN Demo</title>
+    <link rel="icon" href="{{ url_for('static', filename='frameworks/aspose-logo.svg') }}" type="image/svg+xml">
+
+    <!-- jQuery & UI -->
+    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet"
+          href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+    <!-- JSZip (required by GridJs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.6.0/jszip.min.js"></script>
+
+    <!-- GridJs Spreadsheet UI -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/gridjs-spreadsheet/xspreadsheet.css">
+    <script src="https://unpkg.com/gridjs-spreadsheet/xspreadsheet.js"></script>
+
+    <!-- The committed sample workbook, injected by Flask -->
+    <script>window.GRIDJS_WORKBOOK = {{ workbook_name | tojson }};</script>
+
+    <!-- Demo helper script -->
+    <script src="{{ url_for('static', filename='js/gridjs-demo.js') }}"></script>
+
+    <style>
+        body {font-family: Arial, sans-serif; margin: 20px;}
+        #gridjs-demo-uid {border: 1px solid #ccc;}
+    </style>
+</head>
+<body>
+    <h1>GridJS SSRM &lt;script&gt; / CDN Demo</h1>
+    <p>
+        {{ workbook_name }} opens through the server side row model: gzip compressed blocks of
+        {{ block_row_size }} rows plus a lazily mounted drawing bundle. The UI comes from the
+        <code>unpkg.com/gridjs-spreadsheet</code> browser build, so there is no build step, and the
+        sheet is opened in read mode because an SSRM workbook is served read-only.
+    </p>
+
+    <!-- Container for the GridJs UI -->
+    <div id="gridjs-demo-uid"></div>
+</body>
+</html>
