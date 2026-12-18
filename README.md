@@ -7,8 +7,11 @@
 
 Directory | Description
 --------- | -----------
-[Examples.GridJs](Examples.GridJs) | An example demonstrating how to build an online spreadsheet editor using Aspose.GridJs.
-[Examples.GridJs.AIChat](Examples.GridJs.AIChat) | A Flask example with GridJS AI Chat, workbook tool calls, and image questions.
+[Examples_GridJs_Simple](Examples_GridJs_Simple) | A Flask example demonstrating how to build an online spreadsheet editor using Aspose.GridJs with simple and tiny code.
+[Examples_GridJs](Examples_GridJs) | An example demonstrating how to build an online spreadsheet editor using Aspose.GridJs.
+[Examples_GridJs_AIChat](Examples_GridJs_AIChat) | A Flask example with GridJS AI Chat, workbook tool calls, and image questions.
+[Examples_GridJs_Redaction](Examples_GridJs_Redaction) | A Flask example that redacts workbook content before it reaches the browser.
+[Examples_GridJs_SSRM](Examples_GridJs_SSRM) | A Flask example that serves a 20,000 row workbook with GridJS Server Side Row Model: gzip row blocks, a lazily mounted drawing bundle, server side search and the five SSRM routes written by hand on top of GridJsService.
 
 <p align="center">
   <a title="Download ZIP" href="https://github.com/aspose-cells/Aspose.Cells.Grid-for-Python-via-.NET/archive/refs/heads/main.zip">
